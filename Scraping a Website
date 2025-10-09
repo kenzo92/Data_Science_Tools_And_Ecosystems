@@ -1,0 +1,35 @@
+from bs4 import BeautifulSoup
+import requests
+import pandas as pd
+
+#Providing the url
+url = "https://books.toscrape.com/"
+
+#Getting the data from the Website using the get method
+data = requests.get(url)
+
+#Using BeautifulSoup to parse the data
+soup = BeautifulSoup(data.content, "html.parser")
+
+books = soup.find_all("article", class_ = "product_pod")
+
+#Initializing the titles and prices to empty list each
+titles = []
+prices = []
+
+#Iterating over the books list to fill the titles and prices 
+for book in books:
+     title = book.h3.a["title"]
+     price = book.find("p", class_ = "price_color")
+     titles.append(title)
+     prices.append(price)
+
+
+books_dict = {
+    "Title": titles,
+    "Price": prices
+}
+
+df = pd.DataFrame(books_dict)
+
+print(df)
