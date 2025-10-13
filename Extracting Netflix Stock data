@@ -1,0 +1,28 @@
+import requests
+from bs4 import BeautifulSoup
+import pandas as pd
+
+#filter ALL Warning
+warning.filterwarning("ignore", category=FilterWarning)
+url = "https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMDeveloperSkillsNetwork-PY0220EN-SkillsNetwork/labs/project/netflix_data_webpage.html."
+
+data = requests.get(url)
+
+soup = BeautifulSoup(data.text, "html.parser")
+soup_new = soup.find("tbody").find_all("tr")
+for row in soup_new:
+    col = row.find_all("td")
+    date = col[0].text
+    Open = col[1].text
+    high = col[2].text
+    low = col[3].text
+    close = col[4].text
+    adj_close = col[5].text
+    volume = col[6].text
+    
+#print(soup_new)
+
+netflix_data = pd.DataFrame(columns = ["Date", "Open", "Close", "High", "Low", "Volume"])
+
+
+netflix_data = pd.concat(netflix_data, pd.DataFrame({"Date": [date], "Open": [open], "Close": [close], "High": [high], "Low": [low], "Volume": [volume]}))
