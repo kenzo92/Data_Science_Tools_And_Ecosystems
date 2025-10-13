@@ -3,7 +3,7 @@ from bs4 import BeautifulSoup
 import pandas as pd
 
 #filter ALL Warning
-warning.filterwarning("ignore", category=FilterWarning)
+warning.filterwarnings("ignore", category=FutureWarning)
 url = "https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMDeveloperSkillsNetwork-PY0220EN-SkillsNetwork/labs/project/netflix_data_webpage.html."
 
 data = requests.get(url)
