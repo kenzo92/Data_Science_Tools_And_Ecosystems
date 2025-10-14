@@ -1,0 +1,31 @@
+!pip install pandas --quiet
+
+import requests
+from bs4 import BeautifulSoup
+import pandas as pd
+
+url ="https://cf-courses-data.s3.us.cloud-object-storage.appdomain.cloud/IBMDeveloperSkillsNetwork-PY0220EN-SkillsNetwork/labs/project/stock.html"
+
+html_data2 = requests.get(url)
+soup = BeautifulSoup(html_data2.text, "html.parser")
+table_body = soup.find("tbody")
+
+dates = []
+revenues = []
+
+for row in table_body.find_all("tr"):
+    col = row.find_all("td")
+    if len(col) == 2:
+        date = col[0].text.strip()
+        revenue = col[1].text.strip()
+        dates.append(date)
+        revenues.append(revenue)
+
+gme_revenue = pd.DataFrame({"Date": dates, "Revenue": revenues})
+
+#The below line of code replaces the dollar sign "$" and the comma character from the respective responses
+gme_revenue["Revenue"] = gme_revenue["Revenue"].str.replace(',|\$', "", regex=True)
+gme_revenue.dropna(inplace=True)
+gme_revenue = gme_revenue[gme_revenue['Revenue'] != ""]
+#Displays the first five line of response
+gme_revenue.head()
